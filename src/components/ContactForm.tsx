@@ -87,14 +87,12 @@ export default function ContactForm() {
             <option value="" disabled>
               Select a category
             </option>
-            <option value="code">Software Engineering &amp; Full-Stack Systems</option>
-            <option value="startup">Product &amp; project collaboration</option>
-            <option value="mc">Master of Ceremonies (MC) &amp; Live Stage Hosting</option>
-            <option value="actor">Acting &amp; casting (marchtanu)</option>
-            <option value="tiktok">TikTok &amp; Digital Content Creation (@marchtanu)</option>
-            <option value="university">Mahidol University / Academic Inquiries</option>
-            <option value="gym">Creative collaboration</option>
-            <option value="other">Other Collaboration / General Inquiry</option>
+            <option value="code">Web &amp; Full-Stack Development</option>
+            <option value="startup">Product &amp; Technical Collaboration</option>
+            <option value="mc">MC &amp; Live Stage Hosting</option>
+            <option value="actor">Acting &amp; Casting (MarchTanu)</option>
+            <option value="university">Mahidol ICT / Peer &amp; Friend Connect</option>
+            <option value="other">General Inquiry</option>
           </select>
         </div>
 

@@ -28,7 +28,7 @@
       "id": "axean-festival",
       "title": "AXEAN Festival / Fungjai",
       "category": "Client work",
-      "status": "Ongoing internship work",
+      "status": "Internship",
       "role": "Web development intern",
       "tagline": "Festival profiles and web administration",
       "description": "Festival web development for AXEAN, covering artist, delegate and organisation profiles. The application combines a Nuxt/Vue interface with a Go backend.",

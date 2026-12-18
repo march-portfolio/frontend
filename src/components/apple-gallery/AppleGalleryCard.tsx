@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { ProjectPreview } from "@/components/ProjectPreview";
 
 export interface SpecItem {
   key: string;
@@ -36,8 +37,13 @@ export default function AppleGalleryCard({ project }: AppleGalleryCardProps) {
   return (
     <article id={project.id} className="gallery-card">
       <div className="card-top">
+        <ProjectPreview projectId={project.id} />
+
         <div className="card-meta-row">
-          <span className="card-category">{project.category}{project.status ? ` · ${project.status}` : ""}</span>
+          <span className="card-category">
+            {project.category}
+            {project.status ? ` · ${project.status}` : ""}
+          </span>
           <span className="card-role">{project.role}</span>
         </div>
 
@@ -49,7 +55,7 @@ export default function AppleGalleryCard({ project }: AppleGalleryCardProps) {
           <ul className="card-bullets">
             {project.bullets.map((bullet, idx) => (
               <li key={idx}>
-                <i className="bi bi-check-circle-fill"></i>
+                <i className="bi bi-check-circle-fill" aria-hidden="true"></i>
                 <span>{bullet}</span>
               </li>
             ))}
@@ -77,12 +83,12 @@ export default function AppleGalleryCard({ project }: AppleGalleryCardProps) {
               className="btn-card-primary"
             >
               <span>{project.primaryLink.label}</span>
-              <i className="bi bi-box-arrow-up-right"></i>
+              <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
             </a>
           ) : (
             <Link href={project.primaryLink.href} className="btn-card-primary">
               <span>{project.primaryLink.label}</span>
-              <i className="bi bi-chevron-right"></i>
+              <i className="bi bi-chevron-right" aria-hidden="true"></i>
             </Link>
           )
         ) : (
@@ -98,7 +104,7 @@ export default function AppleGalleryCard({ project }: AppleGalleryCardProps) {
             aria-controls={`${project.id}-details`}
           >
             <span>{specsOpen ? "Hide details" : "Project details"}</span>
-            <i className="bi bi-chevron-down"></i>
+            <i className="bi bi-chevron-down" aria-hidden="true"></i>
           </button>
         )}
       </div>

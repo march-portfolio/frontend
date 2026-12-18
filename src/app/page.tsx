@@ -1,115 +1,53 @@
 import Image from "next/image";
+import Link from "next/link";
 import img from "../assets/Profile.jpg";
 import page from "./page.module.scss";
-import Link from "next/link";
+import { softwareProjects } from "@/data/portfolio";
+import { socialChannels } from "@/data/about";
+import { ProjectPreview } from "@/components/ProjectPreview";
+
+const featuredIds = ["tttuniverse", "mayclinic", "axean-festival", "auhip"];
 
 export default function Home() {
+  const featuredProjects = featuredIds
+    .map((id) => softwareProjects.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
   return (
     <main id="main-content" tabIndex={-1} className={page.pageWrapper}>
-      <div className={page.container}>
+      <section className={page.heroCard} aria-label="Introduction">
         <div className={page.profileCol}>
           <Image
             className={page.Profile_pic}
             src={img}
-            alt="Tanuphat Sojindamanee Profile Photo"
-            width={260}
-            height={260}
+            alt="Tanuphat Sojindamanee (March) profile photo"
+            width={240}
+            height={240}
             priority
           />
+          <span className={page.statusTag}>
+            <span className={page.statusDot} aria-hidden="true" />
+            Thailand · ICT @ Mahidol
+          </span>
         </div>
 
         <div className={page.bioCol}>
+          <span className={page.eyebrow}>March (MarchTanu)</span>
           <h1 className={page.title}>Tanuphat Sojindamanee</h1>
-          <p className={page.nickname}>March (MarchTanu)</p>
 
           <p className={page.description}>
-            {" "}
-            Software developer working on web applications and AI tools.
-            This portfolio brings together my client work
-            and personal software projects.{" "}
+            Software developer building campaign websites, bilingual web apps,
+            and local-first AI tools.
           </p>
 
           <p className={page.subDescription}>
-            {" "}
-            My current work includes TTTuniverse, mayclinic and AXEAN Web.
-            I also develop AUHIP, a desktop AI assistant. My acting and
-            creative work is also part of MarchTanu.{" "}
+            Current builds include TTTuniverse, mayclinic, and AXEAN Festival
+            (Fungjai), alongside AUHIP and my acting and stage hosting work.
           </p>
-
-          <div className={page.contact_field}>
-            <a
-              className="linkedin"
-              href="https://www.linkedin.com/in/tanupatsoj/"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-linkedin"></i>
-            </a>
-            <a
-              className="gitlab"
-              href="https://gitlab.com/marchtanu"
-              aria-label="GitLab"
-              title="GitLab"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-gitlab"></i>
-            </a>
-            <a
-              className="github"
-              href="https://github.com/marchtanu"
-              aria-label="GitHub"
-              title="GitHub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-github"></i>
-            </a>
-            <a
-              className="line"
-              href="https://line.me/ti/p/RnNtEUmp5j"
-              aria-label="LINE"
-              title="LINE"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-line"></i>
-            </a>
-            <a
-              className="discord"
-              href="https://discordapp.com/users/1312469948391493704"
-              aria-label="Discord"
-              title="Discord"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-discord"></i>
-            </a>
-            <a
-              className="ig"
-              href="https://www.instagram.com/marchtanu"
-              aria-label="Instagram"
-              title="Instagram"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-instagram"></i>
-            </a>
-            <a
-              className="email"
-              href="mailto:march.creative27@gmail.com"
-              aria-label="Email"
-              title="Email"
-            >
-              <i className="bi bi-envelope-fill"></i>
-            </a>
-          </div>
 
           <div className={page.actionRow}>
             <Link className={page.visit_button} href="/software">
-              Explore Engineering <i className="bi bi-arrow-right"></i>
+              View Selected Work <i className="bi bi-arrow-right" aria-hidden="true"></i>
             </Link>
             <a
               className={page.secondary_button}
@@ -120,12 +58,117 @@ export default function Home() {
               <i className="bi bi-download" aria-hidden="true"></i>
               Download Resume
             </a>
-            <Link className={page.secondary_button} href="/pages/about">
-              About Me
+          </div>
+
+          <div className={page.metaLinks}>
+            <div className={page.contact_field}>
+              {socialChannels.map((channel) => (
+                <a
+                  key={channel.key}
+                  className={channel.className}
+                  href={channel.href}
+                  aria-label={channel.label}
+                  title={channel.label}
+                  {...(channel.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  <i className={`bi ${channel.icon}`} aria-hidden="true"></i>
+                </a>
+              ))}
+            </div>
+            <Link className={page.textLink} href="/pages/about">
+              More about March <i className="bi bi-arrow-right-short" aria-hidden="true"></i>
             </Link>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className={page.selectedSection} aria-labelledby="selected-work-heading">
+        <div className={page.sectionHeader}>
+          <div>
+            <span className={page.sectionEyebrow}>Selected Work</span>
+            <h2 id="selected-work-heading" className={page.sectionTitle}>
+              Client platforms &amp; personal builds
+            </h2>
+          </div>
+          <Link href="/software" className={page.sectionLink}>
+            All 13 software projects <i className="bi bi-arrow-right" aria-hidden="true"></i>
+          </Link>
+        </div>
+
+        <div className={page.featuredGrid}>
+          {featuredProjects.map((project) => (
+            <article key={project.id} className={page.featuredCard}>
+              <ProjectPreview projectId={project.id} compact />
+              <div className={page.featuredMeta}>
+                <span className={page.featuredBadge}>{project.category}</span>
+                <span className={page.featuredRole}>{project.role}</span>
+              </div>
+              <h3 className={page.featuredTitle}>{project.title}</h3>
+              <p className={page.featuredDesc}>{project.description}</p>
+              <div className={page.featuredFooter}>
+                <div className={page.featuredPills}>
+                  {project.techPills.slice(0, 3).map((pill) => (
+                    <span key={pill} className={page.miniPill}>
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+                <div className={page.featuredActions}>
+                  {project.primaryLink && (
+                    <a
+                      href={project.primaryLink.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={page.cardLink}
+                    >
+                      GitHub <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  )}
+                  <Link href={`/software#${project.id}`} className={page.cardLink}>
+                    Details <i className="bi bi-arrow-right-short" aria-hidden="true"></i>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={page.bottomGrid} aria-label="About and contact">
+        <div className={page.infoCard}>
+          <span className={page.sectionEyebrow}>For Friends &amp; Peers</span>
+          <h2 className={page.infoTitle}>Beyond the code editor</h2>
+          <p className={page.infoDesc}>
+            First-year ICT student at Mahidol, into UX craft, strength training,
+            filmmaking, Persona 5, and JoJo. Read the full About page to get to
+            know me better.
+          </p>
+          <div className={page.infoActions}>
+            <Link href="/pages/about" className={page.inlineCta}>
+              Read About Me <i className="bi bi-arrow-right" aria-hidden="true"></i>
+            </Link>
+            <Link href="/pages/works" className={page.inlineMuted}>
+              Acting &amp; MC hosting
+            </Link>
+          </div>
+        </div>
+
+        <div className={`${page.infoCard} ${page.darkCard}`}>
+          <span className={page.sectionEyebrowDark}>Start a Conversation</span>
+          <h2 className={page.infoTitleDark}>Have a build, role, or idea?</h2>
+          <p className={page.infoDescDark}>
+            Whether it is a web application, a technical collaboration, or a
+            quick peer chat, send a note with what you are working on.
+          </p>
+          <div className={page.infoActions}>
+            <Link href="/pages/contact" className={page.lightPillCta}>
+              Contact March <i className="bi bi-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

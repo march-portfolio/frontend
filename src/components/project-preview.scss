@@ -1,0 +1,281 @@
+.project-preview {
+  border-radius: 10px;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  background-color: #faf8f5;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+
+  &.compact {
+    margin-bottom: 0.9rem;
+
+    .preview-canvas {
+      min-height: 106px;
+      padding: 0.9rem 1rem;
+    }
+  }
+
+  .preview-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(29, 29, 31, 0.07);
+
+    .chrome-dots {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+
+      i {
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: rgba(29, 29, 31, 0.16);
+      }
+    }
+
+    .chrome-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      color: #66666b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      text-align: center;
+    }
+
+    .chrome-badge {
+      font-family: var(--font-prompt), sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  }
+
+  .preview-canvas {
+    min-height: 122px;
+    padding: 1rem 1.05rem;
+    display: grid;
+    grid-template-columns: 1fr 94px;
+    gap: 0.85rem;
+    align-items: center;
+
+    .canvas-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .canvas-title {
+      font-family: var(--font-montserrat), sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1d1d1f;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .canvas-sub {
+      font-family: var(--font-prompt), sans-serif;
+      font-size: 0.76rem;
+      color: #55555a;
+      line-height: 1.35;
+    }
+
+    .canvas-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.35rem;
+    }
+
+    .canvas-chip {
+      font-family: var(--font-prompt), sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: #3a3a3f;
+      background-color: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(29, 29, 31, 0.08);
+      border-radius: 5px;
+      padding: 0.12rem 0.42rem;
+    }
+  }
+
+  .canvas-graphic {
+    height: 76px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(29, 29, 31, 0.08);
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .graphic-bars {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px 2px;
+
+    span {
+      flex: 1;
+      border-radius: 3px;
+      background-color: currentColor;
+      opacity: 0.72;
+    }
+  }
+
+  .graphic-bilingual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+
+    .lang-pill {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: #f0efe9;
+      color: #55555a;
+      margin-right: 4px;
+
+      &.active {
+        background-color: #1d1d1f;
+        color: #ffffff;
+      }
+    }
+
+    .mini-lines {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      i {
+        display: block;
+        height: 5px;
+        border-radius: 3px;
+        background-color: rgba(29, 29, 31, 0.12);
+
+        &:last-child {
+          width: 70%;
+        }
+      }
+    }
+  }
+
+  .graphic-terminal {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.54rem;
+    line-height: 1.3;
+    color: #1d1d1f;
+
+    .muted {
+      color: #66666b;
+    }
+
+    .accent {
+      color: #0058b8;
+      font-weight: 700;
+    }
+  }
+
+  .graphic-split {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #55555a;
+
+    .split-divider {
+      height: 100%;
+      background-color: rgba(29, 29, 31, 0.14);
+    }
+
+    .split-right {
+      color: #1d1d1f;
+    }
+  }
+
+  .graphic-blocks {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+
+    .blk {
+      border-radius: 4px;
+      background-color: rgba(29, 29, 31, 0.08);
+
+      &.wide {
+        grid-column: 1 / -1;
+      }
+
+      &.accent {
+        background-color: currentColor;
+        opacity: 0.24;
+      }
+    }
+  }
+
+  /* Muted editorial pastel tones */
+  &.tone-blue {
+    .preview-canvas { background-color: #f3f7fc; }
+    .chrome-badge { background-color: #e4effc; color: #004e9e; }
+    .canvas-graphic { color: #0058b8; }
+  }
+
+  &.tone-sage {
+    .preview-canvas { background-color: #f2f7f3; }
+    .chrome-badge { background-color: #e2f0e5; color: #245c34; }
+    .canvas-graphic { color: #2b6b3e; }
+  }
+
+  &.tone-amber {
+    .preview-canvas { background-color: #fbf6ec; }
+    .chrome-badge { background-color: #f5e8cc; color: #7c5200; }
+    .canvas-graphic { color: #9c6800; }
+  }
+
+  &.tone-rose {
+    .preview-canvas { background-color: #fbf3f4; }
+    .chrome-badge { background-color: #f6e1e4; color: #8c2a37; }
+    .canvas-graphic { color: #a33645; }
+  }
+
+  &.tone-stone {
+    .preview-canvas { background-color: #f4f2ee; }
+    .chrome-badge { background-color: #e9e6e0; color: #3f3f44; }
+    .canvas-graphic { color: #4a4a4f; }
+  }
+}

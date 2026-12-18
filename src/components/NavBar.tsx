@@ -5,29 +5,31 @@ import "./navbar/navbar.scss";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+const workPaths = [
+  "/pages/works",
+  "/software",
+  "/ai-systems",
+  "/mc-hosting",
+  "/acting-modeling",
+];
+
 export function NavBar() {
   const currentPath = usePathname();
   const [openMenu, setMenu] = useState<boolean>(false);
+
   const navList = [
-    {
-      name: "Work",
-      path: "/pages/works",
-    },
-    {
-      name: "Contact",
-      path: "/pages/contact",
-    },
-    {
-      name: "About",
-      path: "/pages/about",
-    },
+    { name: "Work", path: "/software", matchPaths: workPaths },
+    { name: "About", path: "/pages/about", matchPaths: ["/pages/about"] },
+    { name: "Contact", path: "/pages/contact", matchPaths: ["/pages/contact"] },
   ];
+
+  const isActive = (matchPaths: string[]) => matchPaths.includes(currentPath);
 
   return (
     <>
       <nav className="navbar" aria-label="Main Navigation">
         <div className="mainpage">
-          <Link className="marchtanu" href="/">
+          <Link className="marchtanu" href="/" onClick={() => setMenu(false)}>
             MarchTanu
           </Link>
         </div>
@@ -36,19 +38,21 @@ export function NavBar() {
           type="button"
           className="menu"
           aria-expanded={openMenu}
+          aria-controls="mobile-nav-menu"
+          aria-label={openMenu ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setMenu(!openMenu)}
         >
-          <span className="marchtanu">MarchTanu</span>
-          <i className={`bi ${openMenu ? "bi-caret-up-fill" : "bi-caret-down-fill"}`}></i>
+          <span className="menu-label">{openMenu ? "Close" : "Menu"}</span>
+          <i className={`bi ${openMenu ? "bi-x-lg" : "bi-list"}`} aria-hidden="true"></i>
         </button>
 
-        <div className={`nav_dropdown_${openMenu}`}>
-          {navList.map((item, index) => (
+        <div id="mobile-nav-menu" className={`nav_dropdown_${openMenu}`}>
+          {navList.map((item) => (
             <Link
-              key={index}
+              key={item.path}
               href={item.path}
               onClick={() => setMenu(false)}
-              className={item.path === currentPath ? "items active" : "items"}
+              className={isActive(item.matchPaths) ? "items active" : "items"}
             >
               {item.name}
             </Link>
@@ -56,11 +60,11 @@ export function NavBar() {
         </div>
 
         <div className="navlist">
-          {navList.map((item, index) => (
+          {navList.map((item) => (
             <Link
-              key={index}
+              key={item.path}
               href={item.path}
-              className={item.path === currentPath ? "items active" : "items"}
+              className={isActive(item.matchPaths) ? "items active" : "items"}
             >
               {item.name}
             </Link>

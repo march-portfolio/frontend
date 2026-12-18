@@ -116,20 +116,20 @@
     .submit-btn {
       width: 100%;
       margin-top: 0.5rem;
-      padding: 0.85rem 1.5rem;
+      padding: 0.82rem 1.5rem;
       background-color: var(--color-primary, #1d1d1f);
       color: #ffffff;
       font-family: var(--font-prompt), sans-serif;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       border: none;
-      border-radius: 999px;
+      border-radius: 10px;
       cursor: pointer;
       transition: all 0.2s ease;
       box-sizing: border-box;
 
       &:hover:not(:disabled) {
-        background-color: #0071e3;
+        background-color: var(--color-accent, #0058b8);
         transform: scale(0.99);
       }
 
